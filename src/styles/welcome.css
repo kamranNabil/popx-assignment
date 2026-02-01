@@ -1,0 +1,59 @@
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+    text-align: left;
+    padding-top: 27em;
+}
+
+.welcome-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+}
+
+.welcome-content p {
+    font-size: 16px;
+    font-weight: 500;
+    color: #292929;
+    line-height: 1.6;
+}
+
+.welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.welcome-buttons .btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    color: white;
+    background-color: #6C2EFF;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.welcome-buttons .btn:hover {
+    background-color: #6C2EFF;
+}
+
+@media (max-width: 600px) {
+    .welcome-content h1 {
+        font-size: 24px;
+    }
+
+    .welcome-content p {
+        font-size: 14px;
+    }
+
+    .welcome-buttons {
+        max-width: 100%;
+    }
+}

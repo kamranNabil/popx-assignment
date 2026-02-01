@@ -1,0 +1,14 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f3f3;
+}
+
+.mobile-view {
+  width: 375px;
+  min-height: 100vh;
+  background: white;
+  padding: 24px;
+}
