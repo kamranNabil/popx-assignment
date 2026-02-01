@@ -30,8 +30,12 @@ const Register = () => {
         const hasMinLength = password.length >= 8;
         const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
 
-        if (!hasMinLength || !hasSpecialChar) {
-            setPasswordError('Password must be at least 8 characters with 1 special character');
+        if (password.length === 0) {
+            setPasswordError('');
+        } else if (!hasMinLength) {
+            setPasswordError('Password must be at least 8 characters');
+        } else if (!hasSpecialChar) {
+            setPasswordError('Password must contain at least 1 special character (!@#$%^&*)');
         } else {
             setPasswordError('');
         }
@@ -40,7 +44,7 @@ const Register = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // Validate password before submission
+        // Validate all fields
         if (!formData.password) {
             setPasswordError('Password is required');
             return;
@@ -49,8 +53,13 @@ const Register = () => {
         const hasMinLength = formData.password.length >= 8;
         const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(formData.password);
 
-        if (!hasMinLength || !hasSpecialChar) {
-            setPasswordError('Password must be at least 8 characters with 1 special character');
+        if (!hasMinLength) {
+            setPasswordError('Password must be at least 8 characters');
+            return;
+        }
+
+        if (!hasSpecialChar) {
+            setPasswordError('Password must contain at least 1 special character');
             return;
         }
 
